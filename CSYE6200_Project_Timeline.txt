@@ -1,0 +1,327 @@
+CSYE6200 - Object Oriented Design
+Final Project Timeline and Milestones
+Fall 2025
+
+==========================================
+PROJECT OVERVIEW
+==========================================
+
+Project Title: E-Commerce System Design and Implementation
+Project Type: Individual or Team (max 2 members)
+Total Duration: 5 weeks
+Weight: 30% of final grade
+
+==========================================
+PROJECT REQUIREMENTS
+==========================================
+
+Core Requirements:
+1. Design a complete e-commerce system with the following modules:
+   - User Management (Customers, Admins)
+   - Product Catalog Management
+   - Shopping Cart Functionality
+   - Order Processing System
+   - Payment Processing (simulated)
+   - Inventory Management
+   - Review and Rating System
+
+2. Technical Requirements:
+   - Implement at least 5 design patterns from different categories
+   - Apply all SOLID principles throughout the codebase
+   - Use proper inheritance and polymorphism
+   - Include comprehensive error handling
+   - Write unit tests with minimum 80% code coverage
+   - Create UML class diagrams, sequence diagrams, and component diagrams
+
+3. Documentation Requirements:
+   - System design document
+   - API documentation
+   - User manual
+   - Test report
+   - Presentation slides (15-20 minutes)
+
+==========================================
+MILESTONE SCHEDULE
+==========================================
+
+MILESTONE 1: Project Proposal
+Due Date: November 17, 2025, 11:59 PM EST
+Weight: 5% of project grade
+
+Deliverables:
+- Project proposal document (2-3 pages)
+- Initial use case diagram
+- Technology stack selection
+- Team member roles (if team project)
+- Risk assessment
+
+Submission Format: PDF document via Canvas
+
+MILESTONE 2: System Design
+Due Date: November 24, 2025, 11:59 PM EST
+Weight: 10% of project grade
+
+Deliverables:
+- Complete UML class diagram
+- Sequence diagrams for key operations
+- Component diagram
+- Database schema (if applicable)
+- Design pattern selection and justification
+
+Submission Format: PDF document with diagrams via Canvas
+
+MILESTONE 3: Progress Report
+Due Date: December 1, 2025, 11:59 PM EST
+Weight: 10% of project grade
+
+Deliverables:
+- Progress report (3-4 pages)
+- Screenshots of working features
+- Code snippets demonstrating design patterns
+- Test coverage report
+- Updated timeline if needed
+
+Submission Format: PDF document via Canvas
+
+MILESTONE 4: Final Submission
+Due Date: December 15, 2025, 11:59 PM EST
+Weight: 60% of project grade
+
+Deliverables:
+- Complete source code (ZIP file)
+- All documentation (PDF)
+- Test suite with coverage report
+- README with setup instructions
+- Demo video (5 minutes, optional but recommended)
+
+Submission Format: 
+- Code: ZIP file via Canvas
+- Documentation: PDF via Canvas
+- Video: Link in README or separate submission
+
+MILESTONE 5: Presentation
+Date: December 16-18, 2025
+Time: TBD (15-20 minutes per team)
+Weight: 15% of project grade
+
+Presentation Requirements:
+- 15-20 minute presentation
+- 5 minutes for Q&A
+- Demonstrate working system
+- Explain design decisions
+- Show design patterns in action
+- Discuss challenges and solutions
+
+==========================================
+WEEKLY BREAKDOWN
+==========================================
+
+Week 1 (Nov 10-16): Planning and Proposal
+- Day 1-2: Understand requirements, research technologies
+- Day 3-4: Create initial design, select design patterns
+- Day 5-6: Write proposal document
+- Day 7: Submit proposal
+
+Week 2 (Nov 17-23): System Design
+- Day 1-2: Create detailed UML diagrams
+- Day 3-4: Design database schema (if needed)
+- Day 5-6: Document design patterns to use
+- Day 7: Submit system design
+
+Week 3 (Nov 24-30): Core Implementation
+- Day 1-3: Implement user management and product catalog
+- Day 4-5: Implement shopping cart and order processing
+- Day 6-7: Implement payment and inventory modules
+
+Week 4 (Dec 1-7): Advanced Features and Testing
+- Day 1-2: Implement review/rating system
+- Day 3-4: Apply design patterns and refactor
+- Day 5-6: Write comprehensive unit tests
+- Day 7: Submit progress report
+
+Week 5 (Dec 8-14): Finalization and Documentation
+- Day 1-2: Complete all features, fix bugs
+- Day 3-4: Write documentation and create diagrams
+- Day 5-6: Prepare presentation slides
+- Day 7: Final submission
+
+Week 6 (Dec 15-18): Presentations
+- Day 1-2: Finalize presentation
+- Day 3-5: Present to class
+
+==========================================
+DESIGN PATTERNS TO IMPLEMENT
+==========================================
+
+Required Patterns (at least 5 from different categories):
+
+Creational Patterns:
+- Singleton (for database connection or configuration)
+- Factory (for creating different product types)
+- Builder (for constructing complex orders)
+
+Structural Patterns:
+- Adapter (for payment gateway integration)
+- Decorator (for adding features to products)
+- Facade (for simplifying complex subsystems)
+
+Behavioral Patterns:
+- Observer (for order status notifications)
+- Strategy (for different payment methods)
+- Command (for order processing operations)
+- Template Method (for order processing workflow)
+
+==========================================
+SOLID PRINCIPLES APPLICATION
+==========================================
+
+Single Responsibility Principle:
+- Each class should have one reason to change
+- Example: Separate UserService, ProductService, OrderService
+
+Open/Closed Principle:
+- Open for extension, closed for modification
+- Example: Use interfaces for payment methods
+
+Liskov Substitution Principle:
+- Derived classes must be substitutable for base classes
+- Example: All payment methods should work interchangeably
+
+Interface Segregation Principle:
+- Clients shouldn't depend on interfaces they don't use
+- Example: Separate interfaces for different user roles
+
+Dependency Inversion Principle:
+- Depend on abstractions, not concretions
+- Example: Depend on PaymentGateway interface, not specific implementations
+
+==========================================
+TESTING REQUIREMENTS
+==========================================
+
+Unit Tests:
+- Test all public methods
+- Test edge cases and error conditions
+- Mock external dependencies
+- Minimum 80% code coverage
+
+Test Categories:
+- Unit tests for individual classes
+- Integration tests for module interactions
+- System tests for end-to-end workflows
+
+Tools:
+- JUnit 5 for testing framework
+- Mockito for mocking
+- JaCoCo for coverage reporting
+
+==========================================
+SUBMISSION CHECKLIST
+==========================================
+
+Before submitting, ensure:
+□ All code compiles without errors
+□ All tests pass
+□ Code coverage is at least 80%
+□ All design patterns are properly implemented
+□ SOLID principles are applied throughout
+□ UML diagrams are complete and accurate
+□ Documentation is comprehensive
+□ README includes setup instructions
+□ Code is properly commented
+□ No hardcoded values or credentials
+□ Project follows Java naming conventions
+□ All files are included in ZIP submission
+
+==========================================
+GRADING RUBRIC
+==========================================
+
+Functionality (30 points):
+- All features implemented and working
+- System handles errors gracefully
+- User interface is intuitive
+
+Design Patterns (20 points):
+- At least 5 patterns implemented correctly
+- Patterns are used appropriately
+- Clear documentation of pattern usage
+
+SOLID Principles (20 points):
+- All principles applied correctly
+- Code is well-structured and maintainable
+- Proper separation of concerns
+
+Testing (15 points):
+- Comprehensive test coverage (80%+)
+- Tests are well-written and meaningful
+- Edge cases are covered
+
+Documentation (10 points):
+- Complete and clear documentation
+- UML diagrams are accurate
+- README is helpful
+
+Presentation (5 points):
+- Clear and engaging presentation
+- Demonstrates understanding
+- Answers questions effectively
+
+Total: 100 points
+
+==========================================
+LATE SUBMISSION POLICY
+==========================================
+
+- Proposals: 10% penalty per day, max 2 days late
+- Design documents: 10% penalty per day, max 2 days late
+- Progress reports: 10% penalty per day, max 2 days late
+- Final submission: NOT ACCEPTED after deadline
+- Presentations: Must be rescheduled with valid excuse
+
+==========================================
+RESOURCES AND HELP
+==========================================
+
+Office Hours:
+- Instructor: Tuesdays and Thursdays, 2:00 PM - 4:00 PM
+- TA: Mondays and Wednesdays, 1:00 PM - 3:00 PM
+
+Online Resources:
+- Design Patterns: Refactoring Guru
+- SOLID Principles: Clean Code Blog
+- UML Diagrams: Lucidchart, Draw.io
+
+Recommended Tools:
+- IDE: IntelliJ IDEA or Eclipse
+- Version Control: Git and GitHub
+- UML: PlantUML, Lucidchart
+- Testing: JUnit, Mockito
+- Coverage: JaCoCo
+
+==========================================
+FREQUENTLY ASKED QUESTIONS
+==========================================
+
+Q: Can I work in a team?
+A: Yes, teams of up to 2 members are allowed. Both members must contribute equally.
+
+Q: What programming language should I use?
+A: Java is required for this course.
+
+Q: Can I use frameworks?
+A: Yes, but you must demonstrate understanding of OOD principles. Spring Boot is recommended.
+
+Q: What if I can't complete all features?
+A: Focus on core features and implement them well. Quality over quantity.
+
+Q: How detailed should UML diagrams be?
+A: Include all classes, relationships, and key methods. Sequence diagrams for main workflows.
+
+Q: Can I get extensions?
+A: Extensions are only granted for documented emergencies. Contact instructor immediately.
+
+==========================================
+END OF PROJECT TIMELINE
+==========================================
+

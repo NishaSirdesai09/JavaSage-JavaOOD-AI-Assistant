@@ -1,0 +1,376 @@
+---
+title: Java OOD AI Assistant - Complete Database ER Diagram (Full Project)
+---
+erDiagram
+    %% Core Entities - User Management
+    USER ||--o{ SESSION : "creates"
+    USER ||--o| USER_PROFILE : "has"
+    USER ||--o{ FAVORITE_MESSAGE : "bookmarks"
+    USER ||--o{ SEARCH_HISTORY : "searches"
+    USER ||--o{ USER_FEEDBACK : "provides"
+    USER ||--o{ NOTIFICATION : "receives"
+    USER ||--o{ API_USAGE_LOG : "generates"
+    
+    %% Session and Conversation
+    SESSION ||--o{ MESSAGE : "contains"
+    SESSION ||--o{ SESSION_TAG : "tagged_with"
+    SESSION ||--o{ SESSION_ANALYTICS : "tracks"
+    
+    %% Message Hierarchy
+    MESSAGE ||--o| USER_MESSAGE : "type"
+    MESSAGE ||--o| BOT_MESSAGE : "type"
+    MESSAGE ||--o| SYSTEM_MESSAGE : "type"
+    MESSAGE ||--o{ MESSAGE_ATTACHMENT : "has"
+    MESSAGE ||--o{ MESSAGE_RATING : "rated_by"
+    
+    %% Knowledge Base
+    DESIGN_PATTERN ||--o{ CODE_EXAMPLE : "illustrates"
+    DESIGN_PATTERN ||--o{ MESSAGE : "referenced_in"
+    OOD_CONCEPT ||--o{ DESIGN_PATTERN : "includes"
+    OOD_CONCEPT ||--o{ MESSAGE : "discussed_in"
+    
+    %% Tags and Categories
+    TAG ||--o{ SESSION_TAG : "categorizes"
+    
+    %% Favorites and Bookmarks
+    FAVORITE_MESSAGE }o--|| MESSAGE : "bookmarks"
+    
+    %% Ratings and Feedback
+    MESSAGE_RATING }o--|| MESSAGE : "rates"
+    USER_FEEDBACK }o--|| SESSION : "about"
+    
+    %% User and Role Management
+    USER }o--|| ROLE : "has_role"
+    ROLE ||--o{ PERMISSION : "grants"
+
+    %% ============================================
+    %% CORE ENTITIES
+    %% ============================================
+
+    USER {
+        bigint user_id PK "Auto Increment"
+        varchar username UK "Unique, Max 50, Not Null"
+        varchar email UK "Unique, Max 100, Not Null"
+        varchar password_hash "BCrypt, 255 chars, Not Null"
+        varchar role_id FK "References ROLE"
+        boolean is_active "Default true"
+        boolean email_verified "Default false"
+        timestamp last_login "Nullable"
+        timestamp created_at "Default NOW"
+        timestamp updated_at "On Update"
+        varchar account_status "ACTIVE, SUSPENDED, DELETED"
+    }
+
+    USER_PROFILE {
+        bigint profile_id PK "Auto Increment"
+        bigint user_id FK "References USER, Unique"
+        varchar first_name "Max 50"
+        varchar last_name "Max 50"
+        varchar institution "University name"
+        varchar course "Course name"
+        varchar semester "Current semester"
+        text bio "User description"
+        varchar avatar_url "Profile picture URL"
+        varchar timezone "User timezone"
+        varchar preferred_language "EN, ES, FR, etc"
+        json preferences "JSON settings"
+        timestamp created_at "Default NOW"
+        timestamp updated_at "On Update"
+    }
+
+    ROLE {
+        int role_id PK "Auto Increment"
+        varchar role_name UK "STUDENT, INSTRUCTOR, ADMIN"
+        varchar description "Role description"
+        boolean is_active "Default true"
+        timestamp created_at "Default NOW"
+    }
+
+    PERMISSION {
+        int permission_id PK "Auto Increment"
+        int role_id FK "References ROLE"
+        varchar permission_name "CREATE_SESSION, DELETE_MESSAGE, etc"
+        varchar resource "API endpoint or feature"
+        varchar action "READ, WRITE, DELETE, EXECUTE"
+        timestamp created_at "Default NOW"
+    }
+
+    %% ============================================
+    %% SESSION AND CONVERSATION
+    %% ============================================
+
+    SESSION {
+        bigint session_id PK "Auto Increment"
+        bigint user_id FK "References USER, Not Null"
+        varchar session_title "Max 200, Default Untitled"
+        text context_data "JSON conversation context"
+        boolean is_active "Default true"
+        timestamp start_time "Default NOW, Not Null"
+        timestamp end_time "Nullable"
+        timestamp last_activity "Updated on message"
+        int message_count "Counter cache"
+        varchar session_status "ACTIVE, PAUSED, ENDED, ARCHIVED"
+        varchar session_mode "LEARNING, EXAM_PREP, PROJECT_HELP"
+        timestamp created_at "Default NOW"
+    }
+
+    SESSION_TAG {
+        bigint session_tag_id PK "Auto Increment"
+        bigint session_id FK "References SESSION"
+        int tag_id FK "References TAG"
+        timestamp created_at "Default NOW"
+    }
+
+    TAG {
+        int tag_id PK "Auto Increment"
+        varchar tag_name UK "Unique tag name, Max 50"
+        varchar tag_category "PATTERN, PRINCIPLE, CONCEPT, LANGUAGE"
+        varchar color "Hex color code for UI"
+        int usage_count "How many times used"
+        timestamp created_at "Default NOW"
+    }
+
+    SESSION_ANALYTICS {
+        bigint analytics_id PK "Auto Increment"
+        bigint session_id FK "References SESSION, Unique"
+        int total_messages "Total message count"
+        int user_messages "User message count"
+        int bot_messages "Bot message count"
+        int avg_response_time_ms "Average response time"
+        double avg_confidence_score "Average bot confidence"
+        varchar most_discussed_topic "Top topic"
+        int design_patterns_discussed "Pattern count"
+        json topic_distribution "JSON of topics"
+        timestamp created_at "Default NOW"
+        timestamp updated_at "On Update"
+    }
+
+    %% ============================================
+    %% MESSAGE ENTITIES
+    %% ============================================
+
+    MESSAGE {
+        bigint message_id PK "Auto Increment"
+        bigint session_id FK "References SESSION, Not Null"
+        text content "Not Null, Message text"
+        varchar sender_type "USER, BOT, SYSTEM, Not Null"
+        varchar message_type "Discriminator column"
+        timestamp timestamp "Default NOW, Not Null"
+        boolean is_edited "Default false"
+        timestamp edited_at "Nullable"
+        boolean is_deleted "Soft delete, Default false"
+        int character_count "Content length"
+        varchar language "EN, ES, FR, etc"
+    }
+
+    USER_MESSAGE {
+        bigint message_id PK "Inherits MESSAGE"
+        text content "User's question or input"
+        varchar sender_type "Always USER"
+        varchar input_type "TEXT, VOICE, CODE"
+        varchar intent "QUESTION, FEEDBACK, GREETING, etc"
+    }
+
+    BOT_MESSAGE {
+        bigint message_id PK "Inherits MESSAGE"
+        text content "Bot's response"
+        double confidence_score "0.0 to 1.0"
+        varchar response_source "AI_STRATEGY, RULE_BASED_STRATEGY"
+        varchar sender_type "Always BOT"
+        varchar model_used "gpt-4, gpt-3.5-turbo, etc"
+        int tokens_used "API token count"
+        int response_time_ms "Generation time"
+        json metadata "Additional AI metadata"
+    }
+
+    SYSTEM_MESSAGE {
+        bigint message_id PK "Inherits MESSAGE"
+        text content "System notification"
+        varchar sender_type "Always SYSTEM"
+        varchar system_event_type "SESSION_START, SESSION_END, ERROR, WARNING"
+        varchar severity "INFO, WARNING, ERROR, CRITICAL"
+        json event_data "Additional event details"
+    }
+
+    MESSAGE_ATTACHMENT {
+        bigint attachment_id PK "Auto Increment"
+        bigint message_id FK "References MESSAGE"
+        varchar file_name "Original filename"
+        varchar file_type "PDF, IMAGE, CODE, etc"
+        varchar file_url "Storage URL"
+        bigint file_size "Size in bytes"
+        varchar mime_type "MIME type"
+        timestamp uploaded_at "Default NOW"
+    }
+
+    MESSAGE_RATING {
+        bigint rating_id PK "Auto Increment"
+        bigint message_id FK "References MESSAGE"
+        bigint user_id FK "References USER"
+        int rating "1 to 5 stars"
+        text feedback "Optional text feedback"
+        boolean is_helpful "Thumbs up/down"
+        varchar rating_type "ACCURACY, CLARITY, COMPLETENESS"
+        timestamp created_at "Default NOW"
+    }
+
+    %% ============================================
+    %% KNOWLEDGE BASE
+    %% ============================================
+
+    OOD_CONCEPT {
+        int concept_id PK "Auto Increment"
+        varchar concept_name UK "INHERITANCE, POLYMORPHISM, etc"
+        varchar concept_category "CORE_OOP, SOLID, GRASP"
+        text description "Detailed explanation"
+        text example_scenario "Real-world example"
+        varchar difficulty_level "BEGINNER, INTERMEDIATE, ADVANCED"
+        json related_concepts "Array of related IDs"
+        int view_count "Popularity metric"
+        timestamp created_at "Default NOW"
+        timestamp updated_at "On Update"
+    }
+
+    DESIGN_PATTERN {
+        int pattern_id PK "Auto Increment"
+        varchar pattern_name UK "SINGLETON, FACTORY, STRATEGY, etc"
+        varchar pattern_type "CREATIONAL, STRUCTURAL, BEHAVIORAL"
+        text description "Pattern description"
+        text intent "When to use"
+        text structure "UML structure"
+        text participants "Pattern components"
+        text consequences "Pros and cons"
+        json related_patterns "Related pattern IDs"
+        varchar difficulty_level "BEGINNER, INTERMEDIATE, ADVANCED"
+        int usage_count "How often discussed"
+        timestamp created_at "Default NOW"
+        timestamp updated_at "On Update"
+    }
+
+    CODE_EXAMPLE {
+        bigint example_id PK "Auto Increment"
+        int pattern_id FK "References DESIGN_PATTERN"
+        varchar language "JAVA, PYTHON, CPP, etc"
+        varchar example_title "Max 200"
+        text code_snippet "Actual code"
+        text explanation "Code explanation"
+        varchar complexity "SIMPLE, MODERATE, COMPLEX"
+        int upvotes "Community rating"
+        int downvotes "Community rating"
+        varchar author "Example contributor"
+        timestamp created_at "Default NOW"
+    }
+
+    %% ============================================
+    %% USER INTERACTIONS
+    %% ============================================
+
+    FAVORITE_MESSAGE {
+        bigint favorite_id PK "Auto Increment"
+        bigint user_id FK "References USER"
+        bigint message_id FK "References MESSAGE"
+        varchar folder_name "Custom organization"
+        text notes "User notes on bookmark"
+        varchar tags "Comma-separated tags"
+        timestamp created_at "Default NOW"
+    }
+
+    SEARCH_HISTORY {
+        bigint search_id PK "Auto Increment"
+        bigint user_id FK "References USER"
+        varchar search_query "Search text, Max 500"
+        varchar search_type "MESSAGE, PATTERN, CONCEPT"
+        int results_count "Number of results"
+        json search_filters "Applied filters"
+        timestamp created_at "Default NOW"
+    }
+
+    USER_FEEDBACK {
+        bigint feedback_id PK "Auto Increment"
+        bigint user_id FK "References USER"
+        bigint session_id FK "References SESSION, Nullable"
+        varchar feedback_type "BUG, FEATURE_REQUEST, GENERAL"
+        varchar subject "Feedback title, Max 200"
+        text feedback_text "Detailed feedback"
+        int satisfaction_score "1 to 10"
+        varchar status "NEW, IN_REVIEW, RESOLVED, CLOSED"
+        text admin_response "Response from admin"
+        timestamp created_at "Default NOW"
+        timestamp resolved_at "Nullable"
+    }
+
+    NOTIFICATION {
+        bigint notification_id PK "Auto Increment"
+        bigint user_id FK "References USER"
+        varchar notification_type "MESSAGE, SYSTEM, ACHIEVEMENT"
+        varchar title "Notification title, Max 200"
+        text content "Notification text"
+        varchar priority "LOW, MEDIUM, HIGH, URGENT"
+        boolean is_read "Default false"
+        varchar action_url "Deep link URL"
+        timestamp created_at "Default NOW"
+        timestamp read_at "Nullable"
+    }
+
+    %% ============================================
+    %% SYSTEM AND ANALYTICS
+    %% ============================================
+
+    API_USAGE_LOG {
+        bigint log_id PK "Auto Increment"
+        bigint user_id FK "References USER, Nullable"
+        varchar endpoint "API endpoint called"
+        varchar http_method "GET, POST, PUT, DELETE"
+        int status_code "HTTP status code"
+        int response_time_ms "Response time"
+        varchar ip_address "Client IP"
+        varchar user_agent "Browser/client info"
+        text request_params "JSON of params"
+        text error_message "Nullable"
+        timestamp created_at "Default NOW"
+    }
+
+    SYSTEM_CONFIG {
+        int config_id PK "Auto Increment"
+        varchar config_key UK "Unique config key"
+        text config_value "Configuration value"
+        varchar data_type "STRING, INTEGER, BOOLEAN, JSON"
+        varchar category "AI, SECURITY, FEATURE_FLAG, etc"
+        text description "Config description"
+        timestamp created_at "Default NOW"
+        timestamp updated_at "On Update"
+    }
+
+    ERROR_LOG {
+        bigint error_id PK "Auto Increment"
+        bigint user_id FK "References USER, Nullable"
+        bigint session_id FK "References SESSION, Nullable"
+        varchar error_type "VALIDATION, SYSTEM, API, DATABASE"
+        varchar error_code "Custom error code"
+        text error_message "Error description"
+        text stack_trace "Full stack trace"
+        varchar severity "WARNING, ERROR, CRITICAL"
+        json context_data "Additional context"
+        boolean is_resolved "Default false"
+        timestamp created_at "Default NOW"
+    }
+
+    ACHIEVEMENT {
+        int achievement_id PK "Auto Increment"
+        varchar achievement_name UK "First Question, Pattern Master, etc"
+        varchar achievement_type "MILESTONE, STREAK, LEARNING"
+        text description "Achievement description"
+        varchar icon_url "Badge icon"
+        int points "Points awarded"
+        json unlock_criteria "JSON criteria"
+        timestamp created_at "Default NOW"
+    }
+
+    USER_ACHIEVEMENT {
+        bigint user_achievement_id PK "Auto Increment"
+        bigint user_id FK "References USER"
+        int achievement_id FK "References ACHIEVEMENT"
+        timestamp unlocked_at "Default NOW"
+        boolean is_displayed "Show on profile"
+    }
+

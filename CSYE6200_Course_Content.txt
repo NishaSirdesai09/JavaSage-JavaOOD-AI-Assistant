@@ -1,0 +1,248 @@
+CSYE6200 - Object Oriented Design
+Course Syllabus and Important Information
+Fall 2025 | Academic Year: 2024-2025
+
+==========================================
+COURSE OVERVIEW
+==========================================
+
+Course Code: CSYE6200
+Course Name: Object Oriented Design
+Semester: Fall 2025
+Academic Year: 2024-2025
+Instructor: [Faculty Name]
+Office Hours: Tuesdays and Thursdays, 2:00 PM - 4:00 PM
+Email: [instructor@northeastern.edu]
+
+==========================================
+COURSE DESCRIPTION
+==========================================
+
+This course provides a comprehensive introduction to Object-Oriented Design principles and practices. Students will learn fundamental OOD concepts including classes, objects, inheritance, polymorphism, encapsulation, and abstraction. The course covers design patterns, SOLID principles, and best practices for creating maintainable and scalable software systems.
+
+==========================================
+LEARNING OBJECTIVES
+==========================================
+
+Upon completion of this course, students will be able to:
+1. Understand and apply core Object-Oriented Design principles
+2. Implement design patterns effectively
+3. Apply SOLID principles in software design
+4. Create well-structured, maintainable code
+5. Design and implement object-oriented systems
+6. Use UML diagrams for system design
+7. Refactor code to improve design quality
+
+==========================================
+REQUIRED TEXTBOOKS AND MATERIALS
+==========================================
+
+1. "Design Patterns: Elements of Reusable Object-Oriented Software" by Gang of Four
+2. "Clean Code: A Handbook of Agile Software Craftsmanship" by Robert C. Martin
+3. Java Development Kit (JDK) 17 or higher
+4. IntelliJ IDEA or Eclipse IDE
+
+==========================================
+GRADING BREAKDOWN
+==========================================
+
+- Assignments (4): 40%
+- Midterm Exam: 20%
+- Final Project: 30%
+- Class Participation: 10%
+
+Total: 100%
+
+==========================================
+ASSIGNMENT SCHEDULE
+==========================================
+
+Assignment 1: Class Design and Encapsulation
+- Release Date: September 15, 2025
+- Due Date: September 29, 2025, 11:59 PM EST
+- Weight: 10%
+- Description: Design and implement a class hierarchy for a library management system. Focus on proper encapsulation and access modifiers.
+
+Assignment 2: Inheritance and Polymorphism
+- Release Date: October 1, 2025
+- Due Date: October 15, 2025, 11:59 PM EST
+- Weight: 10%
+- Description: Create a shape hierarchy demonstrating inheritance and polymorphism. Implement circle, rectangle, and triangle classes.
+
+Assignment 3: Design Patterns
+- Release Date: October 20, 2025
+- Due Date: November 3, 2025, 11:59 PM EST
+- Weight: 10%
+- Description: Implement three design patterns: Singleton, Factory, and Observer. Provide UML diagrams and code examples.
+
+Assignment 4: SOLID Principles Application
+- Release Date: November 5, 2025
+- Due Date: November 19, 2025, 11:59 PM EST
+- Weight: 10%
+- Description: Refactor a given codebase to apply all five SOLID principles. Document the refactoring process.
+
+==========================================
+FINAL PROJECT
+==========================================
+
+Project Title: E-Commerce System Design
+- Project Release: November 10, 2025
+- Proposal Due: November 17, 2025, 11:59 PM EST
+- Progress Report Due: December 1, 2025, 11:59 PM EST
+- Final Submission: December 15, 2025, 11:59 PM EST
+- Presentation: December 16-18, 2025
+
+Project Requirements:
+- Design and implement a complete e-commerce system
+- Apply at least 5 design patterns
+- Follow all SOLID principles
+- Include comprehensive UML diagrams
+- Write unit tests with 80% code coverage
+- Submit source code, documentation, and presentation slides
+
+==========================================
+EXAM SCHEDULE
+==========================================
+
+Midterm Exam:
+- Date: October 22, 2025
+- Time: 2:00 PM - 4:00 PM
+- Location: Room 101, Snell Engineering Building
+- Format: In-person, closed book
+- Topics: Classes, Objects, Inheritance, Polymorphism, Basic Design Patterns
+
+Final Exam:
+- Date: December 20, 2025
+- Time: 2:00 PM - 5:00 PM
+- Location: Room 101, Snell Engineering Building
+- Format: In-person, closed book
+- Topics: All course material, emphasis on SOLID principles and advanced design patterns
+
+==========================================
+COURSE POLICIES
+==========================================
+
+Late Submission Policy:
+- Assignments submitted up to 24 hours late: 10% penalty
+- Assignments submitted 24-48 hours late: 25% penalty
+- Assignments submitted more than 48 hours late: Not accepted (0 points)
+- No late submissions accepted for final project
+
+Academic Integrity:
+- All work must be your own
+- Collaboration on assignments is not permitted
+- Plagiarism will result in a failing grade and academic discipline
+- Use of AI tools must be disclosed and properly cited
+
+Attendance:
+- Attendance is expected for all classes
+- More than 3 unexcused absences may result in grade reduction
+- Notify instructor in advance for excused absences
+
+Communication:
+- Use Canvas for course announcements
+- Email instructor for questions (response within 48 hours)
+- Office hours available for in-person help
+
+==========================================
+WEEKLY SCHEDULE
+==========================================
+
+Week 1 (Sept 2-6): Introduction to OOD, Classes and Objects
+Week 2 (Sept 9-13): Encapsulation and Access Modifiers
+Week 3 (Sept 16-20): Inheritance and Method Overriding
+Week 4 (Sept 23-27): Polymorphism and Abstract Classes
+Week 5 (Sept 30 - Oct 4): Interfaces and Multiple Inheritance
+Week 6 (Oct 7-11): Exception Handling and Error Management
+Week 7 (Oct 14-18): Introduction to Design Patterns
+Week 8 (Oct 21-25): Creational Patterns (Singleton, Factory, Builder) - MIDTERM
+Week 9 (Oct 28 - Nov 1): Structural Patterns (Adapter, Decorator, Facade)
+Week 10 (Nov 4-8): Behavioral Patterns (Observer, Strategy, Command)
+Week 11 (Nov 11-15): SOLID Principles - Single Responsibility
+Week 12 (Nov 18-22): SOLID Principles - Open/Closed, Liskov Substitution
+Week 13 (Nov 25-29): SOLID Principles - Interface Segregation, Dependency Inversion
+Week 14 (Dec 2-6): UML Diagrams and System Design
+Week 15 (Dec 9-13): Code Refactoring and Best Practices
+Week 16 (Dec 16-20): Final Project Presentations and Review
+
+==========================================
+IMPORTANT DATES
+==========================================
+
+September 15, 2025: Assignment 1 Released
+September 29, 2025: Assignment 1 Due
+October 1, 2025: Assignment 2 Released
+October 15, 2025: Assignment 2 Due
+October 22, 2025: Midterm Exam
+October 20, 2025: Assignment 3 Released
+November 3, 2025: Assignment 3 Due
+November 5, 2025: Assignment 4 Released
+November 10, 2025: Final Project Released
+November 17, 2025: Final Project Proposal Due
+November 19, 2025: Assignment 4 Due
+December 1, 2025: Final Project Progress Report Due
+December 15, 2025: Final Project Submission Due
+December 16-18, 2025: Final Project Presentations
+December 20, 2025: Final Exam
+
+==========================================
+SUBMISSION GUIDELINES
+==========================================
+
+1. All assignments must be submitted via Canvas
+2. Include a README file with setup instructions
+3. Code must compile without errors
+4. Include Javadoc comments for all public methods
+5. Follow Java naming conventions
+6. Include unit tests for all assignments
+7. Submit as a ZIP file with the following structure:
+   - src/ (source code)
+   - test/ (test files)
+   - docs/ (documentation)
+   - README.md
+
+==========================================
+EXTRA CREDIT OPPORTUNITIES
+==========================================
+
+1. Implement additional design patterns (up to 5 points)
+2. Write a blog post about a design pattern (up to 3 points)
+3. Contribute to open-source OOD project (up to 5 points)
+4. Present a design pattern in class (up to 3 points)
+
+Maximum extra credit: 10 points added to final grade
+
+==========================================
+RESOURCES AND REFERENCES
+==========================================
+
+Online Resources:
+- Oracle Java Documentation
+- Refactoring Guru (Design Patterns)
+- Baeldung (Java Tutorials)
+- Stack Overflow
+
+Recommended Reading:
+- "Effective Java" by Joshua Bloch
+- "Refactoring" by Martin Fowler
+- "Head First Design Patterns" by Freeman & Robson
+
+==========================================
+CONTACT INFORMATION
+==========================================
+
+Instructor: [Faculty Name]
+Email: [instructor@northeastern.edu]
+Office: Room 201, Snell Engineering Building
+Office Hours: Tuesdays and Thursdays, 2:00 PM - 4:00 PM
+Phone: (617) 373-XXXX
+
+Teaching Assistant:
+TA Name: [TA Name]
+TA Email: [ta@northeastern.edu]
+TA Office Hours: Mondays and Wednesdays, 1:00 PM - 3:00 PM
+
+==========================================
+END OF SYLLABUS
+==========================================
+

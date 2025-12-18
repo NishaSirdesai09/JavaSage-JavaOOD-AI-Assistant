@@ -1,0 +1,80 @@
+---
+title: Java OOD AI Assistant Database ER Diagram - Complete Schema
+---
+erDiagram
+    USER ||--o{ SESSION : "creates"
+    SESSION ||--o{ MESSAGE : "contains"
+    MESSAGE ||--o| USER_MESSAGE : "type"
+    MESSAGE ||--o| BOT_MESSAGE : "type"
+    MESSAGE ||--o| SYSTEM_MESSAGE : "type"
+
+    USER {
+        bigint user_id PK "Primary Key, Auto Increment"
+        varchar username UK "Unique, Not Null, Max 50 chars"
+        varchar email UK "Unique, Not Null, Max 100 chars"
+        varchar password_hash "BCrypt Hashed, Not Null, 255 chars"
+        timestamp created_at "Default: now(), Not Null"
+        timestamp updated_at "Updated on modification"
+        varchar role "USER or ADMIN, Default: USER"
+        boolean is_active "Default: true"
+    }
+
+    SESSION {
+        bigint session_id PK "Primary Key, Auto Increment"
+        bigint user_id FK "Foreign Key -> USER.user_id, Not Null"
+        timestamp start_time "Default: now(), Not Null"
+        timestamp end_time "Nullable, set when session ends"
+        text context_data "JSON format conversation context"
+        boolean is_active "Default: true, Not Null"
+        varchar session_title "Optional session name, Max 100 chars"
+    }
+
+    MESSAGE {
+        bigint message_id PK "Primary Key, Auto Increment"
+        bigint session_id FK "Foreign Key -> SESSION.session_id, Not Null"
+        text content "Not Null, Message text content"
+        varchar sender_type "ENUM: USER, BOT, SYSTEM, Not Null"
+        timestamp timestamp "Default: now(), Not Null"
+        varchar message_type "Discriminator: USER, BOT, SYSTEM"
+    }
+
+    USER_MESSAGE {
+        bigint message_id PK "Inherits from MESSAGE"
+        text content "User's question or input"
+        varchar sender_type "Always USER"
+    }
+
+    BOT_MESSAGE {
+        bigint message_id PK "Inherits from MESSAGE"
+        text content "Bot's generated response"
+        double confidence_score "Range: 0.0 to 1.0"
+        varchar response_source "AI_STRATEGY or RULE_BASED_STRATEGY"
+        varchar sender_type "Always BOT"
+    }
+
+    SYSTEM_MESSAGE {
+        bigint message_id PK "Inherits from MESSAGE"
+        text content "System notification or event"
+        varchar system_event_type "SESSION_START, SESSION_END, ERROR, etc"
+        varchar sender_type "Always SYSTEM"
+    }
+
+%% Relationships:
+%% - One USER can have many SESSIONS (1:M)
+%% - One SESSION can contain many MESSAGES (1:M)
+%% - MESSAGE uses Single Table Inheritance pattern
+%% - CASCADE DELETE on foreign keys
+
+%% Indexes:
+%% - user(username), user(email) for fast lookup
+%% - session(user_id) for user's sessions
+%% - session(is_active) for active session queries
+%% - message(session_id) for session messages
+%% - message(timestamp) for chronological ordering
+
+%% Constraints:
+%% - user.username UNIQUE
+%% - user.email UNIQUE
+%% - session.user_id ON DELETE CASCADE
+%% - message.session_id ON DELETE CASCADE
+
